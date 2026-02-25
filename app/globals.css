@@ -1,2 +1,30 @@
 @import "tailwindcss";
 
+@media print {
+  body { background: white; }
+  
+  /* ຈັດຮູບແບບໃຫ້ໃບບິນ */
+  .print-only { 
+    display: block !important; 
+    width: 80mm; 
+    margin: 0 auto; 
+  }
+
+  /* ✅ ແກ້ໄຂຈຸດນີ້: ປ່ຽນຈາກ .print:hidden ເປັນ .print-hidden ຫຼື ໃຊ້ class ຂອງ tailwind */
+  header, 
+  .print-hidden, 
+  button, 
+  .lg\:col-span-2 { 
+    display: none !important; 
+  }
+  
+  main { 
+    display: block !important; 
+    padding: 0; 
+  }
+}
+
+@media screen {
+  .print-only { display: block; } 
+}
+
